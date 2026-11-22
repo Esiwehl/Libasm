@@ -116,3 +116,11 @@ ft_atoi_base:
 .invalid:
     xor RES, RES
     ret
+
+%undef STR
+%undef BASE
+%undef BLEN
+%undef IDX
+%undef CUR_CHAR
+%undef SIGN
+%undef RES
