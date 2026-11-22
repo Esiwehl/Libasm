@@ -31,6 +31,8 @@ ft_atoi_base:
     CMP STR, 0, .invalid
     CMP BASE, 0, .invalid
 
+    mov SIGN, 1
+    xor RES, RES
     xor IDX, IDX
     xor BLEN, BLEN
 
@@ -61,10 +63,31 @@ ft_atoi_base:
 .validate_baselen:
     cmp BLEN, 2
     jb .invalid
-    xor RES, RES
-    mov SIGN, 1
 
-.next_value:
+.skip_spaces:
+    mov CUR_CHAR, [STR]
+    CHECK_SPACES CUR_CHAR, .increment_str
+    jmp .check_sign
+
+.increment_str:
+    inc STR
+    jmp .skip_spaces
+
+.check_sign:
+    cmp CUR_CHAR, '-'
+    je .minus
+
+    cmp CUR_CHAR, '+'
+    jne .get_value
+
+    inc STR
+    jmp .get_value
+
+.minus:
+    INC STR
+    mov SIGN, -1
+
+.get_value:
     mov CUR_CHAR, [STR]
     test CUR_CHAR, CUR_CHAR
     jz .done
@@ -86,7 +109,7 @@ ft_atoi_base:
     add RES, IDX
 
     inc STR
-    jmp .next_value
+    jmp .get_value
 
 .done:
     imul RES, SIGN
