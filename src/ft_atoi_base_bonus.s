@@ -74,10 +74,9 @@ ft_atoi_base:
     jmp .skip_spaces
 
 .check_sign:
-    cmp CUR_CHAR, '-'
-    je .minus
+    CMP CUR_CHAR, '-', .minus
 
-    cmp CUR_CHAR, '+'
+    CMP CUR_CHAR, '+'
     jne .get_value
 
     inc STR
@@ -98,8 +97,7 @@ ft_atoi_base:
     cmp IDX, BLEN
     jae .done
 
-    cmp CUR_CHAR, [BASE + IDX]
-    je .convert
+    CMP CUR_CHAR, [BASE + IDX], .convert
 
     inc IDX
     jmp .find_value
