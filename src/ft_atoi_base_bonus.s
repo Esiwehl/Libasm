@@ -36,7 +36,7 @@ ft_atoi_base:
 
 .validate:
     mov CUR_CHAR, byte [BASE + BLEN]
-    CMP CUR_CHAR, 0, .validation_completed
+    CMP CUR_CHAR, 0, .validate_baselen
 
     CMP CUR_CHAR, '+', .invalid
     CMP CUR_CHAR, '-', .invalid
@@ -58,9 +58,40 @@ ft_atoi_base:
     inc BLEN
     jmp .validate
 
-.invalid:
+.validate_baselen:
+    cmp BLEN, 2
+    jb .invalid
+    xor RES, RES
+    mov SIGN, 1
+
+.next_value:
+    mov CUR_CHAR, [STR]
+    test CUR_CHAR, CUR_CHAR
+    jz .done
+
+    xor IDX, IDX
+
+.find_value:
+    cmp IDX, BLEN
+    jae .done
+
+    cmp CUR_CHAR, [BASE + IDX]
+    je .convert
+
+    inc IDX
+    jmp .find_value
+
+.convert:
+    imul RES, BLEN
+    add RES, IDX
+
+    inc STR
+    jmp .next_value
+
+.done:
+    imul RES, SIGN
     ret
 
-.validation_completed:
-    mov rax, 22
+.invalid:
+    xor RES, RES
     ret
