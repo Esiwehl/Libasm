@@ -30,5 +30,4 @@ void    ft_list_push_front(t_list **begin_list, void *data);
 void    ft_list_sort(t_list **begin_list, int (*cmp)());
 int     ft_list_size(t_list *begin_list);
 
-
 #endif

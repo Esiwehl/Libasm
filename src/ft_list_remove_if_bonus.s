@@ -9,6 +9,8 @@
 %endmacro
 
 global ft_list_remove_if
+extern free
+
 
 section .text
 ft_list_remove_if:
@@ -44,7 +46,7 @@ ft_list_remove_if:
     mov rdi, [rbx]
     call FREE_FN
     mov rdi, rbx
-    call free wrt..plt
+    call free wrt ..plt
     jmp .loopity  
     
 
