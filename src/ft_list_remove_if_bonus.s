@@ -61,3 +61,8 @@ ft_list_remove_if:
 
 .return:
     ret
+
+%undef BEGIN_PTR
+%undef DATA_REF
+%undef CMP_FN
+%undef FREE_FN
