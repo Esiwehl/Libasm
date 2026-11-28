@@ -39,8 +39,13 @@ ft_list_remove_if:
     jmp .gg_go_next
 
 .unlink:
-    mov     rax, [rbx + 8]
-    mov     [BEGIN_PTR], rax
+    mov rax, [rbx + 8]
+    mov [BEGIN_PTR], rax
+    mov rdi, [rbx]
+    call FREE_FN
+    mov rdi, rbx
+    call free wrt..plt
+    jmp .loopity  
     
 
 .gg_go_next:
