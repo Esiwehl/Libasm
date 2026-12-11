@@ -1,6 +1,7 @@
 
 NAME = libasm.a
-TEST = test
+TEST = libasm_test
+BTEST = bonus_test
 
 HEADERS = libasm.h
 
@@ -37,14 +38,19 @@ bonus: .bonus.stamp
 
 test: $(TEST)
 
-$(TEST): main.c $(NAME) bonus
+$(TEST): main.c $(NAME)
 	$(CC) $(CFLAGS) main.c $(NAME) -o $(TEST)
+
+btest: $(BTEST)
+
+$(BTEST): list_tests.c bonus
+	$(CC) $(CFLAGS) list_tests.c $(NAME) -o $(BTEST)
 
 clean:
 	rm -f $(OBJS) $(BONUS_OBJS) .bonus.stamp
 
 fclean: clean
-	rm -f $(NAME) $(TEST)
+	rm -f $(NAME) $(TEST) $(BTEST)
 
 re: fclean all
 
