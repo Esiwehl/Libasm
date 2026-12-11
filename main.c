@@ -90,31 +90,6 @@ void strdup_test(){
     free(dupped);
 }
 
-void list_test(){
-    t_list *head = NULL;
-    t_list *current;
-
-    ft_list_push_front(&head, "first");
-    ft_list_push_front(&head, "second");
-    ft_list_push_front(&head, "third");
-
-    printf("List size: %d\n", ft_list_size(head));
-
-    current = head;
-    while (current)
-    {
-        printf("Node: %s\n", (char *)current->data);
-        current = current->next;
-    }
-
-    while (head)
-    {
-        current = head;
-        head = head->next;
-        free(current);
-    }
-}
-
 int main( void )
 {
     printf("\t\tSTRLEN TEST :D\n");
@@ -141,8 +116,5 @@ int main( void )
     printf(SEPERATOR);
     strdup_test();
 
-    printf("\n\t\t LIST TEST :D\n");
-    printf(SEPERATOR);
-    list_test();
     return (0);
 }
