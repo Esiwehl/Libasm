@@ -8,8 +8,7 @@ section .text
 
 ft_strcmp:
 .loop:
-	movzx rax, byte [rdi]
-	movzx rdx, byte [rsi]
+	LOAD_CHARS
 	cmp rax, rdx
 	jne .diff
 
